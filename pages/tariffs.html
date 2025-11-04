@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарифы - ProtVPN</title>
+    <link rel="stylesheet" href="/styles/tariffs.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Покупка подписки</h1>
+            <p>Выберите интересующий тариф и количество устройств</p>
+        </div>
+
+        <!-- Селектор устройств -->
+        <div class="device-selector-card">
+            <div class="device-header">
+                <div class="device-icon">📱</div>
+                <div class="device-info">
+                    <h3>Количество устройств</h3>
+                    <p>Выберите сколько устройств будет подключено</p>
+                </div>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider-wrapper">
+                    <input type="range" id="deviceRange" min="1" max="5" value="1" />
+                    <div class="slider-labels">
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="device-count">
+                    <span id="deviceCountDisplay">1 устройство</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тарифные планы -->
+        <div class="tariffs-section">
+            <h3>Период подписки</h3>
+            <div class="tariffs-grid">
+                <button class="tariff-card" data-plan="1" data-months="1">
+                    <div class="tariff-header">
+                        <span class="tariff-icon">⏱️</span>
+                        <span class="tariff-title">1 месяц</span>
+                    </div>
+                    <div class="tariff-price">
+                        <span class="price-label">135 ₽</span>
+                    </div>
+                </button>
+                
+                <button class="tariff-card" data-plan="3" data-months="3">
+                    <div class="tariff-header">
+                        <span class="tariff-icon">📅</span>
+                        <span class="tariff-title">3 месяца</span>
+                    </div>
+                    <div class="tariff-price">
+                        <span class="price-label">350 ₽</span>
+                    </div>
+                </button>
+                
+                <button class="tariff-card" data-plan="6" data-months="6">
+                    <div class="tariff-header">
+                        <span class="tariff-icon">🗓️</span>
+                        <span class="tariff-title">6 месяцев</span>
+                    </div>
+                    <div class="tariff-price">
+                        <span class="price-label">650 ₽</span>
+                    </div>
+                </button>
+                
+                <button class="tariff-card" data-plan="12" data-months="12">
+                    <div class="tariff-header">
+                        <span class="tariff-icon">⭐</span>
+                        <span class="tariff-title">12 месяцев</span>
+                    </div>
+                    <div class="tariff-price">
+                        <span class="price-label">1190 ₽</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Кнопка оплаты -->
+        <button class="proceed-button" id="proceedBtn">
+            <span class="button-icon">💳</span>
+            <span class="button-text">Выберите тариф</span>
+        </button>
+    </div>
+
+    <!-- Модальное окно оплаты -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Подтверждение покупки</h2>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Подписка до:</span>
+                        <span class="detail-value" id="subDate">--.--.----</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Количество месяцев:</span>
+                        <span class="detail-value" id="subMonths">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Количество устройств:</span>
+                        <span class="detail-value" id="subDevices">--</span>
+                    </div>
+                    <div class="detail-item total">
+                        <span class="detail-label">Итого к оплате:</span>
+                        <span class="detail-value" id="totalAmount">-- ₽</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h4>Способ оплаты</h4>
+                    <div class="methods-grid">
+                        <div class="method-option active" data-value="card">
+                            <span class="method-icon">💳</span>
+                            <span class="method-text">Банковская карта</span>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="method-option" data-value="crypto">
+                            <span class="method-icon">₿</span>
+                            <span class="method-text">Криптовалюта</span>
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="paymentMethod" value="card">
+                </div>
+
+                <button class="confirm-payment-btn" id="confirmPayment">
+                    <span class="payment-icon">🔒</span>
+                    Перейти к оплате
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let selectedPlan = null;
+            let deviceCount = 1;
+
+            // Конфигурация API
+            const API_BASE_URL = 'https://unconscientious-subhumeral-mariko.ngrok-free.dev/api';
+
+            // Таблица цен [устройства][месяцы]
+            const prices = {
+                1: {1: 135, 3: 350, 6: 650, 12: 1190},
+                2: {1: 215, 3: 560, 6: 1035, 12: 1900},
+                3: {1: 280, 3: 710, 6: 1325, 12: 2430},
+                4: {1: 340, 3: 880, 6: 1620, 12: 2970},
+                5: {1: 390, 3: 1020, 6: 1870, 12: 3440}
+            };
+
+            const range = document.getElementById('deviceRange');
+            const deviceCountDisplay = document.getElementById('deviceCountDisplay');
+            const proceedBtn = document.getElementById('proceedBtn');
+            const tariffCards = document.querySelectorAll('.tariff-card');
+
+            // Получение цены из таблицы
+            function getPrice(devices, months) {
+                return prices[devices][months];
+            }
+
+            // Обновление подписей цен
+            function updatePrices() {
+                tariffCards.forEach(card => {
+                    const months = parseInt(card.getAttribute('data-months'));
+                    const price = getPrice(deviceCount, months);
+                    card.querySelector('.price-label').textContent = `${price} ₽`;
+                });
+                updateProceedButton();
+            }
+
+            // Обновление кнопки оплаты
+            function updateProceedButton() {
+                if (selectedPlan) {
+                    const months = parseInt(selectedPlan);
+                    const price = getPrice(deviceCount, months);
+                    proceedBtn.querySelector('.button-text').textContent = `Оплатить ${price} ₽`;
+                    proceedBtn.classList.add('active');
+                } else {
+                    proceedBtn.querySelector('.button-text').textContent = "Выберите тариф";
+                    proceedBtn.classList.remove('active');
+                }
+            }
+
+            // Выбор тарифа
+            function selectPlan(plan) {
+                selectedPlan = plan;
+                tariffCards.forEach(card => {
+                    card.classList.remove('selected');
+                    if (card.getAttribute('data-plan') === plan) {
+                        card.classList.add('selected');
+                    }
+                });
+                updateProceedButton();
+            }
+
+            // Обновление слайдера
+            function updateSlider(value) {
+                deviceCount = parseInt(value);
+                const deviceText = value === '1' ? '1 устройство' : `${value} устройства`;
+                deviceCountDisplay.textContent = deviceText;
+                updatePrices();
+            }
+
+            // Обработчики кликов
+            tariffCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    selectPlan(this.getAttribute('data-plan'));
+                });
+            });
+
+            range.addEventListener('input', (e) => {
+                updateSlider(e.target.value);
+            });
+
+            const modal = document.getElementById('paymentModal');
+            const closeModal = document.getElementById('closeModal');
+
+            proceedBtn.addEventListener('click', () => {
+                if (!selectedPlan) return alert("Пожалуйста, выберите тариф.");
+
+                const months = parseInt(selectedPlan);
+                const total = getPrice(deviceCount, months);
+
+                const now = new Date();
+                const endDate = new Date(now.setMonth(now.getMonth() + months));
+                const formatted = endDate.toLocaleDateString('ru-RU');
+
+                document.getElementById('subDate').textContent = formatted;
+                document.getElementById('subMonths').textContent = months;
+                document.getElementById('subDevices').textContent = deviceCount;
+                document.getElementById('totalAmount').textContent = `${total} ₽`;
+
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+
+            // Закрытие при клике вне области окна
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            const methodOptions = document.querySelectorAll('.method-option');
+            const paymentInput = document.getElementById('paymentMethod');
+
+            methodOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    methodOptions.forEach(o => o.classList.remove('active'));
+                    option.classList.add('active');
+                    paymentInput.value = option.dataset.value;
+                });
+            });
+
+            async function createCryptoInvoice() {
+                const method = document.getElementById('paymentMethod').value;
+                if (method !== 'crypto') return;
+
+                const months = parseInt(selectedPlan);
+                const devices = deviceCount;
+
+                const tg = window.Telegram.WebApp;
+                const user = tg.initDataUnsafe?.user;
+                if (!user) {
+                    alert("Не удалось получить данные пользователя Telegram");
+                    return;
+                }
+                const user_id = user.id;
+
+                // Получаем referrer_id из URL параметров
+                const urlParams = new URLSearchParams(window.location.search);
+                const startParam = urlParams.get('start');
+                let referrer_id = null;
+                
+                if (startParam && startParam.startsWith('ref')) {
+                    referrer_id = parseInt(startParam.replace('ref', ''));
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/create_invoice`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            user_id: user_id,
+                            months: months,
+                            devices: devices,
+                            referrer_id: referrer_id
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errorText}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('Инвойс создан:', data);
+
+                    if (data.pay_url) {
+                        // Открываем ссылку на оплату
+                        window.open(data.pay_url, '_blank');
+                        
+                        // Показываем информационное сообщение
+                        alert('Ссылка на оплату открыта в новой вкладке. После оплаты подписка активируется автоматически.');
+                        
+                        // Закрываем модальное окно
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        
+                    } else {
+                        alert("Ошибка при создании инвойса: " + (data.error || 'Неизвестная ошибка'));
+                    }
+
+                } catch (err) {
+                    console.error("Ошибка создания инвойса:", err);
+                    alert("Ошибка при создании инвойса: " + err.message);
+                }
+            }
+
+            document.getElementById('confirmPayment').addEventListener('click', () => {
+                const method = document.getElementById('paymentMethod').value;
+                if (method === 'crypto') {
+                    createCryptoInvoice();
+                } else {
+                    alert("Оплата банковской картой временно недоступна. Пожалуйста, выберите оплату криптовалютой.");
+                }
+            });
+
+            // Инициализация
+            selectPlan('1');
+            updateSlider(1);
+
+            // Инициализация Telegram Web App
+            const tg = window.Telegram.WebApp;
+            tg.expand();
+            tg.BackButton.show();
+            tg.BackButton.onClick(() => {
+                window.location.href = "/index.html";
+            });
+
+            // Автоматическая проверка пользователя при загрузке
+            async function checkUserOnLoad() {
+                const tg = window.Telegram.WebApp;
+                const user = tg.initDataUnsafe?.user;
+                
+                if (!user) return;
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/check_user`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            user_id: user.id,
+                            username: user.username || 'user',
+                            referrer_id: getReferrerIdFromUrl()
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        console.log('Пользователь проверен:', data);
+                    }
+                } catch (error) {
+                    console.error('Ошибка проверки пользователя:', error);
+                }
+            }
+
+            function getReferrerIdFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const startParam = urlParams.get('start');
+                
+                if (startParam && startParam.startsWith('ref')) {
+                    return parseInt(startParam.replace('ref', ''));
+                }
+                
+                return null;
+            }
+
+            // Вызываем проверку пользователя при загрузке
+            checkUserOnLoad();
+        });
+    </script>
+</body>
+</html>

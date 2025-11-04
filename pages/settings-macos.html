@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/settings-ios.css">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="ios-setup-container">
+    <h2>Настройка VPN на MacOS</h2>
+
+    <!-- Прогресс-бар -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Шаги инструкции -->
+    <div class="step" id="step-1">
+        <h3>Шаг 1</h3>
+        <p>Откройте App Store и скачайте приложение [Название приложения].</p>
+    </div>
+
+    <div class="step" id="step-2">
+        <h3>Шаг 2</h3>
+        <p>Откройте приложение и войдите в свой аккаунт.</p>
+    </div>
+
+    <div class="step" id="step-3">
+        <h3>Шаг 3</h3>
+        <p>Выберите тариф и оформите подписку.</p>
+    </div>
+
+    <div class="step" id="step-4">
+        <h3>Шаг 4</h3>
+        <p>Активируйте VPN-подключение через Настройки iOS.</p>
+    </div>
+
+    <!-- Кнопки навигации -->
+    <div class="step-buttons">
+        <button id="prevBtn" disabled>Назад</button>
+        <button id="nextBtn">Далее</button>
+    </div>
+</div>
+
+    <script>
+    let currentStep = 1;
+    const totalSteps = document.querySelectorAll('.step').length;
+
+    function showStep(step) {
+        document.querySelectorAll('.step').forEach((el, index) => {
+            el.classList.toggle('active', index === step - 1);
+        });
+
+        // Обновляем прогресс-бар
+        const progressPercent = (step / totalSteps) * 100;
+        document.getElementById('progressFill').style.width = progressPercent + '%';
+
+        // Обновляем кнопки
+        document.getElementById('prevBtn').disabled = step === 1;
+        document.getElementById('nextBtn').textContent = step === totalSteps ? 'Готово' : 'Далее';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentStep > 1) currentStep--;
+        showStep(currentStep);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+            currentStep++;
+            showStep(currentStep);
+        } else {
+            window.location.href = '/index.html'; // <-- сюда вставь путь к главному экрану
+        }
+    });
+
+    // Инициализация
+    showStep(currentStep);
+    </script>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.location.href = "/pages/settings.html";
+        });
+    });
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

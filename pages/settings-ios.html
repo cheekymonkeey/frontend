@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка iOS - ProtVPN</title>
+    <link rel="stylesheet" href="/styles/settings-ios.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Настройка на iOS</h1>
+            <p>Пошаговая инструкция по установке VPN</p>
+        </div>
+
+        <!-- Логотип -->
+        <div class="logo-container">
+            <img src="/images/protVPN_4.png" alt="ProtVPN Logo" class="settings-logo">
+        </div>
+
+        <!-- Контейнер настройки -->
+        <div class="setup-container">
+            <!-- Прогресс-бар -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-text">Шаг <span id="currentStep">1</span> из 3</span>
+                    <span class="progress-percent" id="progressPercent">33%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Шаги инструкции -->
+            <div class="steps-container">
+                <div class="step active" id="step-1">
+                    <div class="step-header">
+                        <div class="step-icon">1️⃣</div>
+                        <h3>Скачайте приложение</h3>
+                    </div>
+                    <p>Перейдите по ссылке и скачайте V2RayTun из App Store</p>
+                    <a href="https://apps.apple.com/ru/app/v2raytun/id6476628951" target="_blank" class="app-button">
+                        <span class="button-icon">📲</span>
+                        <span class="button-text">Скачать V2RayTun</span>
+                    </a>
+                </div>
+
+                <div class="step" id="step-2">
+                    <div class="step-header">
+                        <div class="step-icon">2️⃣</div>
+                        <h3>Добавьте подписку</h3>
+                    </div>
+                    <p>Добавьте подписку в приложение, используя кнопку ниже</p>
+                    <button id="addBtn" class="action-button primary">
+                        <span class="button-icon">➕</span>
+                        <span class="button-text">Добавить конфигурацию</span>
+                    </button>
+                </div>
+
+                <div class="step" id="step-3">
+                    <div class="step-header">
+                        <div class="step-icon">3️⃣</div>
+                        <h3>Включите VPN</h3>
+                    </div>
+                    <p>Нажмите на круглую кнопку включения в приложении V2RayTun</p>
+                    <div class="completion-note">
+                        <span class="note-icon">✅</span>
+                        <span>Готово! VPN подключен и защищает ваше соединение</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки навигации -->
+            <div class="navigation-buttons">
+                <button id="prevBtn" class="nav-button secondary" disabled>
+                    <span class="button-icon">⬅️</span>
+                    Назад
+                </button>
+                <button id="nextBtn" class="nav-button primary">
+                    Далее
+                    <span class="button-icon">➡️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function showStep(step) {
+            // Обновляем отображение шагов
+            document.querySelectorAll('.step').forEach((el, index) => {
+                el.classList.toggle('active', index === step - 1);
+            });
+
+            // Обновляем прогресс-бар
+            const progressPercent = Math.round((step / totalSteps) * 100);
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('currentStep').textContent = step;
+            document.getElementById('progressPercent').textContent = progressPercent + '%';
+
+            // Обновляем кнопки
+            document.getElementById('prevBtn').disabled = step === 1;
+            document.getElementById('nextBtn').textContent = step === totalSteps ? 'Завершить' : 'Далее';
+            
+            // Обновляем иконку кнопки "Далее"
+            const nextBtnIcon = document.querySelector('#nextBtn .button-icon');
+            if (step === totalSteps) {
+                nextBtnIcon.textContent = '✅';
+            } else {
+                nextBtnIcon.textContent = '➡️';
+            }
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            } else {
+                window.location.href = '/index.html';
+            }
+        });
+
+        // Инициализация
+        showStep(currentStep);
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const addBtn = document.getElementById('addBtn');
+
+            const tg = window.Telegram.WebApp;
+            tg.expand();
+
+            const user = tg.initDataUnsafe?.user;
+            if (!user) return;
+
+            const telegramId = user.id;
+            const firstName = user.first_name || "user";
+
+            try {
+                // Получаем ссылку от FastAPI
+                const response = await fetch('http://127.0.0.1:8000/api/check_user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: telegramId,
+                        username: firstName
+                    })
+                });
+
+                if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
+
+                const data = await response.json();
+
+                if (!data.link) throw new Error("Ссылка не получена");
+
+                // Создаем ссылку для открытия в приложении
+                const vpnLink = `v2raytun://import/${encodeURIComponent(data.link)}`;
+                console.log("VPN-конфиг:", data.link);
+                console.log("Ссылка для открытия:", vpnLink);
+
+                addBtn.addEventListener('click', () => {
+                    window.location.href = vpnLink;
+                });
+
+            } catch (err) {
+                console.error("Ошибка получения ссылки VPN:", err);
+                addBtn.innerHTML = '<span class="button-icon">❌</span><span class="button-text">Ошибка загрузки</span>';
+                addBtn.disabled = true;
+            }
+
+            // Инициализация Telegram Web App
+            tg.BackButton.show();
+            tg.BackButton.onClick(() => {
+                window.location.href = "/pages/settings.html";
+            });
+        });
+    </script>
+</body>
+</html>

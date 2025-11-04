@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProtVPN - Защищенный доступ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Анимированный фон */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(216, 233, 5, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(216, 233, 5, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(216, 233, 5, 0.08) 0%, transparent 50%);
+            animation: backgroundShift 8s ease-in-out infinite;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .home-logo {
+            width: 280px;
+            height: 280px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(216, 233, 5, 0.3));
+            animation: 
+                logoFloat 6s ease-in-out infinite,
+                logoGlow 3s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Текст под логотипом */
+        .logo-text {
+            color: #d8e905;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(216, 233, 5, 0.7);
+            animation: textPulse 2s ease-in-out infinite alternate;
+        }
+
+        .tagline {
+            color: #ffffff;
+            font-size: 16px;
+            text-align: center;
+            max-width: 300px;
+            line-height: 1.5;
+            opacity: 0.8;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Эффект частиц вокруг логотипа */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #d8e905;
+            border-radius: 50%;
+            animation: particleOrbit 8s linear infinite;
+            opacity: 0;
+        }
+
+        /* Анимации */
+        @keyframes logoFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) rotate(1deg) scale(1.02); 
+            }
+            50% { 
+                transform: translateY(-8px) rotate(-1deg) scale(1.01); 
+            }
+            75% { 
+                transform: translateY(-12px) rotate(0.5deg) scale(1.015); 
+            }
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                filter: drop-shadow(0 0 15px rgba(216, 233, 5, 0.4)) 
+                       brightness(1);
+            }
+            100% { 
+                filter: drop-shadow(0 0 30px rgba(216, 233, 5, 0.8)) 
+                       drop-shadow(0 0 50px rgba(216, 233, 5, 0.3))
+                       brightness(1.1);
+            }
+        }
+
+        @keyframes textPulse {
+            0% { 
+                text-shadow: 0 0 10px rgba(216, 233, 5, 0.5);
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 20px rgba(216, 233, 5, 0.9),
+                           0 0 30px rgba(216, 233, 5, 0.4);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes particleOrbit {
+            0% {
+                transform: 
+                    rotate(0deg) 
+                    translateX(150px) 
+                    rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: 
+                    rotate(360deg) 
+                    translateX(150px) 
+                    rotate(-360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+        }
+
+        /* Интерактивные эффекты */
+        .home-logo:hover {
+            animation: 
+                logoHover 0.5s ease-out forwards,
+                logoFloat 6s ease-in-out infinite,
+                logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoHover {
+            to {
+                transform: scale(1.1);
+                filter: 
+                    drop-shadow(0 0 40px rgba(216, 233, 5, 0.9))
+                    drop-shadow(0 0 60px rgba(216, 233, 5, 0.5))
+                    brightness(1.2);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .home-logo {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .tagline {
+                font-size: 14px;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-logo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo-text {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="particles" id="particles"></div>
+        <img src="images/protVPN_3.png" class="home-logo" alt="ProtVPN Logo">
+        <div class="logo-text">ProtVPN</div>
+        <div class="tagline">Ваша безопасность в цифровом мире</div>
+    </div>
+
+    <script>
+        // Создание частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 12;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.animationDelay = `${i * (8 / particleCount)}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Интерактивный эффект при наведении
+        const logo = document.querySelector('.home-logo');
+        
+        logo.addEventListener('mouseenter', () => {
+            document.querySelector('.logo-text').style.animation = 'textPulse 0.5s ease-in-out infinite alternate';
+        });
+        
+        logo.addEventListener('mouseleave', () => {
+            document.querySelector('.logo-text').style.animation = 'textPulse 2s ease-in-out infinite alternate';
+        });
+
+        // Эффект при клике
+        logo.addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 10);
+            
+            // Создаем вспышку
+            const flash = document.createElement('div');
+            flash.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(216, 233, 5, 0.1);
+                pointer-events: none;
+                z-index: 1;
+                animation: flash 0.3s ease-out;
+            `;
+            
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                flash.remove();
+            }, 300);
+        });
+
+        // Добавляем стиль для вспышки
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes flash {
+                0% { opacity: 0; }
+                50% { opacity: 1; }
+                100% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+</body>
+</html>

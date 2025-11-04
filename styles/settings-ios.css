@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+body {
+    background: #1e1e1e;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+.main-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.header h1 {
+    color: #d8e905;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* Логотип */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 30px 0;
+}
+
+.settings-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    animation: 
+        logoFloat 6s ease-in-out infinite,
+        logoGlow 4s ease-in-out infinite;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: 
+        drop-shadow(0 0 15px rgba(216, 233, 5, 0.4))
+        brightness(1);
+}
+
+@keyframes logoFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    20% { 
+        transform: translateY(-4px) rotate(0.3deg); 
+    }
+    40% { 
+        transform: translateY(-2px) rotate(-0.2deg); 
+    }
+    60% { 
+        transform: translateY(-6px) rotate(0.4deg); 
+    }
+    80% { 
+        transform: translateY(-3px) rotate(-0.3deg); 
+    }
+}
+
+@keyframes logoGlow {
+    0%, 100% { 
+        filter: 
+            drop-shadow(0 0 12px rgba(216, 233, 5, 0.3))
+            drop-shadow(0 0 0px rgba(216, 233, 5, 0))
+            brightness(1);
+    }
+    50% { 
+        filter: 
+            drop-shadow(0 0 18px rgba(216, 233, 5, 0.5))
+            drop-shadow(0 0 25px rgba(216, 233, 5, 0.2))
+            brightness(1.02);
+    }
+}
+
+/* Контейнер настройки */
+.setup-container {
+    background: #2d2d2d;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #3d3d3d;
+    transition: all 0.3s ease;
+}
+
+.setup-container:hover {
+    border-color: #d8e905;
+}
+
+/* Прогресс-бар */
+.progress-section {
+    margin-bottom: 25px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-text {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-percent {
+    color: #d8e905;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    background: #3a3a3a;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    background: #d8e905;
+    height: 100%;
+    width: 33%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(216, 233, 5, 0.3);
+}
+
+/* Шаги инструкции */
+.steps-container {
+    margin-bottom: 25px;
+}
+
+.step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step.active {
+    display: block;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.step-icon {
+    font-size: 20px;
+}
+
+.step-header h3 {
+    color: #d8e905;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.step p {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Кнопки */
+.app-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #d8e905;
+    color: #1e1e1e;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+.app-button:hover {
+    background: #b8c904;
+    transform: translateY(-2px);
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #2d2d2d;
+    border: 1px solid #3d3d3d;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.action-button.primary {
+    background: #d8e905;
+    border-color: #d8e905;
+    color: #1e1e1e;
+}
+
+.action-button:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+}
+
+.action-button.primary:hover {
+    background: #b8c904;
+    border-color: #b8c904;
+}
+
+.button-icon {
+    font-size: 18px;
+}
+
+.button-text {
+    flex: 1;
+    text-align: center;
+}
+
+/* Заметка о завершении */
+.completion-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(216, 233, 5, 0.1);
+    border: 1px solid rgba(216, 233, 5, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.note-icon {
+    font-size: 18px;
+    color: #d8e905;
+}
+
+.completion-note span:last-child {
+    color: #d8e905;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Кнопки навигации */
+.navigation-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    justify-content: center;
+}
+
+.nav-button.primary {
+    background: #d8e905;
+    color: #1e1e1e;
+}
+
+.nav-button.secondary {
+    background: #3d3d3d;
+    color: #ffffff;
+    border: 1px solid #3d3d3d;
+}
+
+.nav-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.nav-button.primary:hover:not(:disabled) {
+    background: #b8c904;
+}
+
+.nav-button.secondary:hover:not(:disabled) {
+    border-color: #d8e905;
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Стили для скроллбара */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #d8e905;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #b8c904;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .main-container {
+        padding-bottom: 30px;
+    }
+    
+    .setup-container {
+        padding: 16px;
+    }
+    
+    .settings-logo {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .step-header {
+        gap: 10px;
+    }
+    
+    .step-header h3 {
+        font-size: 16px;
+    }
+    
+    .app-button,
+    .action-button,
+    .nav-button {
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+    
+    .navigation-buttons {
+        gap: 10px;
+    }
+}

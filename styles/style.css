@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+body {
+    background: #1e1e1e;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+.main-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.header h1 {
+    color: #d8e905;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* Контейнер логотипа */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.home-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    animation: 
+        logoFloat 6s ease-in-out infinite,
+        logoGlow 4s ease-in-out infinite;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: 
+        drop-shadow(0 0 15px rgba(216, 233, 5, 0.4))
+        brightness(1);
+}
+
+@keyframes logoFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    20% { 
+        transform: translateY(-6px) rotate(0.3deg); 
+    }
+    40% { 
+        transform: translateY(-3px) rotate(-0.2deg); 
+    }
+    60% { 
+        transform: translateY(-8px) rotate(0.4deg); 
+    }
+    80% { 
+        transform: translateY(-4px) rotate(-0.3deg); 
+    }
+}
+
+@keyframes logoGlow {
+    0%, 100% { 
+        filter: 
+            drop-shadow(0 0 12px rgba(216, 233, 5, 0.3))
+            drop-shadow(0 0 0px rgba(216, 233, 5, 0))
+            brightness(1);
+    }
+    25% { 
+        filter: 
+            drop-shadow(0 0 18px rgba(216, 233, 5, 0.5))
+            drop-shadow(0 0 25px rgba(216, 233, 5, 0.2))
+            brightness(1.02);
+    }
+    50% { 
+        filter: 
+            drop-shadow(0 0 22px rgba(216, 233, 5, 0.7))
+            drop-shadow(0 0 35px rgba(216, 233, 5, 0.3))
+            brightness(1.04);
+    }
+    75% { 
+        filter: 
+            drop-shadow(0 0 16px rgba(216, 233, 5, 0.4))
+            drop-shadow(0 0 28px rgba(216, 233, 5, 0.25))
+            brightness(1.03);
+    }
+}
+
+/* Карточка статуса подписки */
+.subscription-card {
+    background: #2d2d2d;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #3d3d3d;
+    transition: all 0.3s ease;
+}
+
+.subscription-card:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+}
+
+.subscription-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.subscription-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(216, 233, 5, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.subscription-info {
+    flex: 1;
+}
+
+.subscription-info h3 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.subscription-info p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.sub-date {
+    color: #d8e905;
+    font-weight: bold;
+}
+
+.subscription-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.active {
+    background: #d8e905;
+    box-shadow: 0 0 10px rgba(216, 233, 5, 0.5);
+}
+
+.status-indicator.inactive {
+    background: #dc3545;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+
+.status-indicator.error {
+    background: #ffc107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-text.active {
+    color: #d8e905;
+    background: rgba(216, 233, 5, 0.1);
+}
+
+.status-text.inactive {
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.status-text.error {
+    color: #ffc107;
+    background: rgba(255, 193, 7, 0.1);
+}
+
+/* Сетка действий */
+.actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #2d2d2d;
+    border: 1px solid #3d3d3d;
+    border-radius: 16px;
+    padding: 18px 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(216, 233, 5, 0.2);
+}
+
+.action-button.primary {
+    background: #d8e905;
+    border-color: #d8e905;
+}
+
+.action-button.primary .button-text {
+    color: #1e1e1e;
+}
+
+.action-button.primary .button-icon {
+    filter: brightness(0.3);
+}
+
+.button-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+.button-text {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    flex: 1;
+}
+
+.action-button.primary:hover {
+    background: #b8c904;
+    border-color: #b8c904;
+}
+
+/* Стили для скроллбара */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #d8e905;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #b8c904;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .main-container {
+        padding-bottom: 30px;
+    }
+    
+    .home-logo {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .subscription-card {
+        padding: 16px;
+    }
+    
+    .subscription-header {
+        gap: 12px;
+    }
+    
+    .subscription-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .action-button {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+    
+    .button-text {
+        font-size: 15px;
+    }
+}

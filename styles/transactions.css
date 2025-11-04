@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+body {
+    background: #1e1e1e;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+.main-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.header h1 {
+    color: #d8e905;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* Список транзакций */
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.transaction-item {
+    background: #2d2d2d;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.transaction-item:hover {
+    border-color: #d8e905;
+    transform: translateY(-1px);
+}
+
+.transaction-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(216, 233, 5, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.transaction-details {
+    flex: 1;
+}
+
+.transaction-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.transaction-date {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.transaction-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-completed {
+    background: rgba(216, 233, 5, 0.2);
+    color: #d8e905;
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.status-failed {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.transaction-amount {
+    color: #d8e905;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Состояние пустого списка */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #aaaaaa;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #d8e905;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Кнопка назад */
+.back-button {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #d8e905;
+    color: #1e1e1e;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(216, 233, 5, 0.3);
+    z-index: 1000;
+}
+
+.back-button:hover {
+    background: #b8c904;
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(216, 233, 5, 0.4);
+}
+
+/* Стили для скроллбара */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #d8e905;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #b8c904;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .transaction-item {
+        padding: 14px;
+        gap: 12px;
+    }
+    
+    .transaction-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .transaction-title {
+        font-size: 14px;
+    }
+    
+    .transaction-date {
+        font-size: 12px;
+    }
+    
+    .transaction-amount {
+        font-size: 15px;
+    }
+    
+    .back-button {
+        padding: 12px 28px;
+        font-size: 14px;
+        bottom: 20px;
+    }
+}

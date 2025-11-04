@@ -1,0 +1,543 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+body {
+    background: #1e1e1e;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+.main-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.header h1 {
+    color: #d8e905;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* Карточка профиля */
+.profile-card {
+    background: #2d2d2d;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #3d3d3d;
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(216, 233, 5, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.profile-info h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* Карточка ключа VPN */
+.vpn-key-card {
+    background: #2d2d2d;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #3d3d3d;
+    transition: all 0.3s ease;
+}
+
+.vpn-key-card:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+}
+
+.vpn-key-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.vpn-key-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(216, 233, 5, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.vpn-key-info h3 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.vpn-key-info p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.copy-button {
+    width: 100%;
+    background: #d8e905;
+    color: #1e1e1e;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.copy-button:hover {
+    background: #b8c904;
+    transform: translateY(-2px);
+}
+
+.copy-icon {
+    font-size: 18px;
+}
+
+/* Сетка статистики */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    background: #2d2d2d;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #3d3d3d;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.stat-info h4 {
+    color: #aaaaaa;
+    font-size: 12px;
+    font-weight: normal;
+    margin-bottom: 4px;
+}
+
+.stat-info p {
+    color: #d8e905;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Секции действий */
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.action-section h3 {
+    color: #d8e905;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+.actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #2d2d2d;
+    border: 1px solid #3d3d3d;
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.action-button:hover {
+    border-color: #d8e905;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(216, 233, 5, 0.2);
+}
+
+.button-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+.button-text {
+    flex: 1;
+}
+
+/* Модальные окна */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #2d2d2d;
+    border-radius: 16px;
+    border: 1px solid #d8e905;
+    max-width: 400px;
+    width: 100%;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.modal-header h2 {
+    color: #d8e905;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.close-btn {
+    color: #d8e905;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #b8c904;
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: calc(85vh - 80px);
+    overflow-y: auto;
+}
+
+/* Стили для скроллбара модальных окон */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #1e1e1e;
+    border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #d8e905;
+    border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #b8c904;
+}
+
+/* Статистика рефералов в модальном окне */
+.referral-stats {
+    background: rgba(216, 233, 5, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #d8e905;
+}
+
+.referral-stats h4 {
+    color: #d8e905;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.stats-grid-modal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat-item-modal {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d8e905;
+    display: block;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.bonus-info {
+    background: rgba(216, 233, 5, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    color: #d8e905;
+    font-size: 14px;
+}
+
+.referral-content {
+    text-align: center;
+}
+
+.referral-content p {
+    color: #ffffff;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.referral-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.referral-box input {
+    background: #1e1e1e;
+    border: 1px solid #d8e905;
+    border-radius: 8px;
+    padding: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+}
+
+.copy-referral-button {
+    background: #d8e905;
+    color: #1e1e1e;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.copy-referral-button:hover {
+    background: #b8c904;
+}
+
+.hint {
+    font-size: 12px;
+    color: #aaaaaa;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Стили для соглашения */
+.agreement-content {
+    color: #ffffff;
+}
+
+.agreement-text {
+    line-height: 1.6;
+}
+
+.agreement-text p {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.agreement-text strong {
+    color: #d8e905;
+}
+
+.agreement-text ul {
+    margin: 10px 0 15px 20px;
+    text-align: left;
+}
+
+.agreement-text li {
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.agreement-text i {
+    color: #aaaaaa;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .main-container {
+        padding-bottom: 30px;
+    }
+    
+    .profile-card,
+    .vpn-key-card {
+        padding: 16px;
+    }
+    
+    .profile-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .stats-grid {
+        gap: 8px;
+    }
+    
+    .stat-item {
+        padding: 12px;
+    }
+    
+    .action-button {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+    
+    .modal-content {
+        margin: 10px;
+    }
+    
+    .modal-header,
+    .modal-body {
+        padding: 16px;
+    }
+}
+
+/* Стили для скроллбара основного контента */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #d8e905;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #b8c904;
+}

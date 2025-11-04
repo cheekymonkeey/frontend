@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/settings-ios.css">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="ios-setup-container">
+    <h2>Настройка VPN на Android</h2>
+
+    <!-- Прогресс-бар -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Шаги инструкции -->
+    <div class="step" id="step-1">
+        <h3>Шаг 1</h3>
+        <p>Перейдите по ссылке и скачайте V2Box:</p>
+        <a href="#" target="_blank" class="app-button">Скачать V2Box</a>
+    </div>
+
+    <div class="step" id="step-2">
+        <h3>Шаг 2</h3>
+        <p>Скопируйте ваш ключ подключения VPN:</p>
+        <button id="copyBtn" class="copy-btn">Скопировать ключ VPN</button>
+    </div>
+
+    <div class="step" id="step-3">
+        <h3>Шаг 3</h3>
+        <p>Примите все разрешения, перейдите в раздел <span>конфигурации</span>, нажмите <span>+</span> в правом верхнем углу и <span>импортировать v2ray URI из буфера</span></p>
+    </div>
+
+    <div class="step" id="step-4">
+        <h3>Шаг 4</h3>
+        <p>Поздравляю! Теперь вы можете подключаться к VPN-серверу!</p>
+    </div>
+
+    <!-- Кнопки навигации -->
+    <div class="step-buttons">
+        <button id="prevBtn" disabled>Назад</button>
+        <button id="nextBtn">Далее</button>
+    </div>
+</div>
+
+    <script>
+    let currentStep = 1;
+    const totalSteps = document.querySelectorAll('.step').length;
+
+    function showStep(step) {
+        document.querySelectorAll('.step').forEach((el, index) => {
+            el.classList.toggle('active', index === step - 1);
+        });
+
+        // Обновляем прогресс-бар
+        const progressPercent = (step / totalSteps) * 100;
+        document.getElementById('progressFill').style.width = progressPercent + '%';
+
+        // Обновляем кнопки
+        document.getElementById('prevBtn').disabled = step === 1;
+        document.getElementById('nextBtn').textContent = step === totalSteps ? 'Готово' : 'Далее';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentStep > 1) currentStep--;
+        showStep(currentStep);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+            currentStep++;
+            showStep(currentStep);
+        } else {
+            window.location.href = '/index.html'; // <-- сюда вставь путь к главному экрану
+        }
+    });
+
+    // Инициализация
+    showStep(currentStep);
+    </script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+        const copyBtn = document.getElementById('copyBtn');
+    
+        // 🔹 Укажи здесь текст, который нужно копировать:
+        const textToCopy = "vpn-key-12345";
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(textToCopy);
+                // Изменение стиля при успешном копировании
+                copyBtn.textContent = "Скопировано!";
+                copyBtn.style.backgroundColor = "#d8e905";
+                copyBtn.style.color = "#1e1e1e";
+                setTimeout(() => {
+                copyBtn.textContent = "Скопировать ключ VPN";
+                copyBtn.style.backgroundColor = "#d8e905";
+                copyBtn.style.color = "#1e1e1e";
+                }, 1500);
+                } catch (err) {
+                console.error("Ошибка при копировании:", err);
+                }
+            });
+        });
+    </script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.location.href = "/pages/settings.html";
+        });
+    });
+    </script>
+</body>
+</html>

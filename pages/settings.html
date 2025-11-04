@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка - ProtVPN</title>
+    <link rel="stylesheet" href="/styles/settings.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Настройка VPN</h1>
+            <p>Быстрая установка за несколько минут</p>
+        </div>
+
+        <!-- Логотип -->
+        <div class="logo-container">
+            <img src="/images/protVPN_4.png" alt="ProtVPN Logo" class="settings-logo">
+        </div>
+
+        <!-- Информация об ОС -->
+        <div class="os-card">
+            <div class="os-header">
+                <div class="os-icon">💻</div>
+                <div class="os-info">
+                    <h3>Готово к настройке</h3>
+                    <p>Ваше устройство: <span id="user-os" class="os-name">...</span></p>
+                </div>
+            </div>
+            <div class="os-description">
+                Настройка VPN происходит в 3 шага и занимает пару минут
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="settings-actions">
+            <button id="installBtn" class="action-button primary">
+                <span class="button-icon">🚀</span>
+                <span class="button-text">Начать настройку на этом устройстве</span>
+            </button>
+            
+            <a href="https://teletype.in/@protvpn/home" target="_blank" class="action-button">
+                <span class="button-icon">📱</span>
+                <span class="button-text">Установить на другом устройстве</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const osSpan = document.getElementById('user-os');
+
+            function getOS() {
+                const ua = navigator.userAgent || navigator.vendor || window.opera;
+                if (/windows phone/i.test(ua)) return "Windows Phone";
+                if (/windows/i.test(ua)) return "Windows";
+                if (/android/i.test(ua)) return "Android";
+                if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return "iOS";
+                if (/Macintosh|MacIntel|MacPPC|Mac68K/.test(ua)) return "MacOS";
+                if (/Linux/.test(ua)) return "Linux";
+                return "Неизвестная ОС";
+            }
+
+            osSpan.textContent = getOS();
+
+            // Обработчик кнопки установки
+            document.getElementById('installBtn').addEventListener('click', () => {
+                const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+                // Определяем iOS
+                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                    window.location.href = 'settings-ios.html';
+                }
+                // Определяем Android
+                else if (/android/i.test(userAgent)) {
+                    window.location.href = 'settings-android.html';
+                }
+                // Windows
+                else if (/windows/i.test(userAgent)) {
+                    window.location.href = 'settings-windows.html';
+                }
+                // MacOS
+                else if (/Macintosh|MacIntel|MacPPC|Mac68K/.test(userAgent)){
+                    window.location.href = 'settings-macos.html'
+                }
+            });
+
+            // Инициализация Telegram Web App
+            const tg = window.Telegram.WebApp;
+            tg.expand();
+            tg.BackButton.show();
+            tg.BackButton.onClick(() => {
+                window.location.href = "/index.html";
+            });
+        });
+    </script>
+</body>
+</html>

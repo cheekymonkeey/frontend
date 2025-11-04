@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - ProtVPN</title>
+    <link rel="stylesheet" href="/styles/profle.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Мой профиль</h1>
+            <p>Управление вашим аккаунтом ProtVPN</p>
+        </div>
+
+        <!-- Информация о пользователе -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span class="avatar-icon">👤</span>
+                </div>
+                <div class="profile-info">
+                    <h3 id="userName">Загрузка...</h3>
+                    <p id="userId">ID: --</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ключ VPN -->
+        <div class="vpn-key-card">
+            <div class="vpn-key-header">
+                <div class="vpn-key-icon">🔑</div>
+                <div class="vpn-key-info">
+                    <h3>Ваш ключ VPN</h3>
+                    <p>Скопируйте для настройки устройств</p>
+                </div>
+            </div>
+            <button id="copyBtn" class="copy-button">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">Скопировать ключ VPN</span>
+            </button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon">🛡️</div>
+                <div class="stat-info">
+                    <h4>Дней с VPN</h4>
+                    <p id="daysWithVPN">0</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">📱</div>
+                <div class="stat-info">
+                    <h4>Устройств</h4>
+                    <p id="devicesCount">--</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <h4>Рефералов</h4>
+                    <p id="referralsCount">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Действия профиля -->
+        <div class="profile-actions">
+            <div class="action-section">
+                <h3>Подписка</h3>
+                <div class="actions-grid">
+                    <a href="/pages/tariffs.html" class="action-button">
+                        <span class="button-icon">💎</span>
+                        <span class="button-text">Управление подпиской</span>
+                    </a>
+                    
+                    <a href="/pages/transactions.html" class="action-button">
+                        <span class="button-icon">💳</span>
+                        <span class="button-text">История транзакций</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h3>Аккаунт</h3>
+                <div class="actions-grid">
+                    <button class="action-button" id="referralBtn">
+                        <span class="button-icon">👥</span>
+                        <span class="button-text">Реферальная программа</span>
+                    </button>
+                    
+                    <a href="http://t.me/protvpn_support" class="action-button">
+                        <span class="button-icon">💬</span>
+                        <span class="button-text">Техническая поддержка</span>
+                    </a>
+                    
+                    <button class="action-button" id="agreementBtn">
+                        <span class="button-icon">📄</span>
+                        <span class="button-text">Пользовательское соглашение</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h3>Настройки</h3>
+                <div class="actions-grid">
+                    <a href="/pages/settings.html" class="action-button">
+                        <span class="button-icon">⚙️</span>
+                        <span class="button-text">Настройки приложения</span>
+                    </a>
+                    
+                    <a href="https://teletype.in/@protvpn/home" target="_blank" class="action-button">
+                        <span class="button-icon">📖</span>
+                        <span class="button-text">Инструкции для устройств</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно реферальной программы -->
+    <div id="referralModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Реферальная программа</h2>
+                <span class="close-btn" id="closeReferral">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Статистика рефералов -->
+                <div class="referral-stats">
+                    <h4>Ваша статистика</h4>
+                    <div class="stats-grid-modal">
+                        <div class="stat-item-modal">
+                            <span class="stat-number" id="totalReferrals">0</span>
+                            <span class="stat-label">Всего рефералов</span>
+                        </div>
+                        <div class="stat-item-modal">
+                            <span class="stat-number" id="activeReferrals">0</span>
+                            <span class="stat-label">Активных</span>
+                        </div>
+                        <div class="stat-item-modal">
+                            <span class="stat-number" id="earnedBonuses">0</span>
+                            <span class="stat-label">Дней бонуса</span>
+                        </div>
+                    </div>
+                    <div class="bonus-info">
+                        🎁 Вы получили: <strong id="totalBonusDays">0 дней</strong> бесплатной подписки!
+                    </div>
+                </div>
+
+                <div class="referral-content">
+                    <p>Приглашайте друзей и получайте <strong>7 дней подписки бесплатно</strong> за каждого!</p>
+
+                    <div class="referral-box">
+                        <input type="text" id="referralLink" readonly>
+                        <button id="copyReferralBtn" class="copy-referral-button">
+                            <span class="copy-icon">📋</span>
+                            Скопировать ссылку
+                        </button>
+                    </div>
+
+                    <p class="hint">Отправьте ссылку другу. Если он запустит мини-приложение через неё — Вы получите бонус 🎁</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно пользовательского соглашения -->
+    <div id="agreementModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Пользовательское соглашение</h2>
+                <span class="close-btn" id="closeAgreement">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="agreement-content">
+                    <div class="agreement-text">
+                        <p><strong>1. Допустимое использование</strong></p>
+                        <p>1.1. Сервис предназначен для обеспечения безопасности и конфиденциальности интернет-соединения Пользователя.</p>
+
+                        <p>1.2. Пользователю запрещается использовать Сервис для:</p>
+                        <ul>
+                            <li>совершения явно противоправных действий — взлома, распространения вредоносного ПО, фишинга, мошенничества, массового спама, нарушения прав интеллектуальной собственности;</li>
+                            <li>сокрытия или совершения действий, направленных на уклонение от правоприменения или совершение преступлений;</li>
+                            <li>публикации или распространения незаконного контента;</li>
+                            <li>несанкционированного доступа к сетям и данным третьих лиц.</li>
+                        </ul>
+
+                        <p><i>Примечание:</i> Сервис может использоваться для повышения конфиденциальности и обхода технических ограничений доступа (например, блокировок), если такие действия не противоречат законодательству в юрисдикции Пользователя. Пользователь несёт ответственность за законность использования Сервиса.</p>
+
+                        <p>1.3. В случае нарушения условий Поставщик вправе немедленно ограничить доступ к Сервису.</p>
+
+                        <p><strong>2. Характеристики Сервиса</strong></p>
+                        <p>2.1. Сервис обеспечивает шифрование интернет-трафика.</p>
+                        <p>2.2. Возможны перерывы из-за технических работ или форс-мажора.</p>
+                        <p>2.3. Скорость может варьироваться.</p>
+
+                        <p><strong>3. Учётная запись</strong></p>
+                        <p>3.1. Запрещено передавать доступ третьим лицам.</p>
+                        <p>3.2. Пользователь отвечает за безопасность своего устройства.</p>
+
+                        <p><strong>4. Подписка и платежи</strong></p>
+                        <p>4.1. Доступ предоставляется по подписке.</p>
+                        <p>4.2. Стоимость указывается в интерфейсе.</p>
+                        <p>4.3. Автопродление можно отключить минимум за 24 часа до завершения периода.</p>
+
+                        <p><strong>5. Изменение стоимости</strong></p>
+                        <p>5.1. Поставщик вправе изменять тарифы.</p>
+                        <p>5.2. Уведомление — минимум за 30 дней.</p>
+
+                        <p><strong>6. Возврат средств</strong></p>
+                        <p>6.1. Возврат обычно не осуществляется.</p>
+                        <p>6.2. Исключения — техническая невозможность работы сервиса.</p>
+
+                        <p><strong>7. Конфиденциальность</strong></p>
+                        <p>7.1. Принцип минимального сбора данных.</p>
+                        <p>7.2. Мы не храним историю посещений, содержимое трафика и IP после сессии.</p>
+
+                        <p><strong>8. Ограничение ответственности</strong></p>
+                        <p>8.1. Сервис предоставляется «как есть».</p>
+                        <p>8.2. Мы не отвечаем за потери, вызванные недоступностью или блокировкой.</p>
+
+                        <p><strong>9. Изменения в Соглашении</strong></p>
+                        <p>9.1. Актуальная версия публикуется в Сервисе.</p>
+
+                        <p><strong>10. Юрисдикция</strong></p>
+                        <p>10.1. Применяется законодательство страны регистрации Поставщика.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        
+        // Показываем кнопку назад в Telegram
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.location.href = "/index.html";
+        });
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = tg.initDataUnsafe?.user;
+            if (!user) return;
+
+            const firstName = user.first_name || "";
+            const lastName = user.last_name || "";
+            const telegramId = user.id;
+
+            // 🔹 ОБНОВЛЯЕМ ИНФОРМАЦИЮ ПОЛЬЗОВАТЕЛЯ
+            document.getElementById('userName').textContent = `${firstName} ${lastName}`.trim();
+            document.getElementById('userId').textContent = `ID: ${telegramId}`;
+
+            // 🔹 ФУНКЦИЯ ДЛЯ ЗАГРУЗКИ СТАТИСТИКИ РЕФЕРАЛОВ
+            async function loadReferralStats() {
+                try {
+                    const response = await fetch(`http://127.0.0.1:8000/api/referral_stats/${telegramId}`);
+                    if (response.ok) {
+                        const stats = await response.json();
+                        
+                        if (stats.status === 'success') {
+                            // Обновляем статистику в модальном окне
+                            document.getElementById('totalReferrals').textContent = stats.total_referrals;
+                            document.getElementById('activeReferrals').textContent = stats.active_referrals;
+                            document.getElementById('earnedBonuses').textContent = stats.earned_bonuses;
+                            document.getElementById('totalBonusDays').textContent = stats.earned_bonuses + ' дней';
+                            
+                            // Обновляем статистику на главной карточке
+                            document.getElementById('referralsCount').textContent = stats.total_referrals;
+                            
+                            console.log('📊 Статистика рефералов загружена:', stats);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки статистики рефералов:', error);
+                }
+            }
+
+            // 🔹 КОПИРОВАНИЕ КЛЮЧА VPN
+            const copyBtn = document.getElementById('copyBtn');
+            
+            try {
+                // Получаем ссылку пользователя
+                const response = await fetch('http://127.0.0.1:8000/api/check_user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: telegramId,
+                        username: firstName || "user"
+                    })
+                });
+
+                if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
+
+                const data = await response.json();
+
+                if (!data.link) throw new Error("Ссылка не получена");
+
+                const textToCopy = data.link;
+
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(textToCopy);
+                        copyBtn.innerHTML = '<span class="copy-icon">✅</span><span class="copy-text">Скопировано!</span>';
+                        copyBtn.style.backgroundColor = "#1e1e1e";
+                        copyBtn.style.color = "#d8e905";
+                        setTimeout(() => {
+                            copyBtn.innerHTML = '<span class="copy-icon">📋</span><span class="copy-text">Скопировать ключ VPN</span>';
+                            copyBtn.style.backgroundColor = "#d8e905";
+                            copyBtn.style.color = "#1e1e1e";
+                        }, 1500);
+                    } catch (err) {
+                        console.error("Ошибка при копировании:", err);
+                    }
+                });
+
+            } catch (err) {
+                console.error("Ошибка получения ссылки VPN:", err);
+                copyBtn.innerHTML = '<span class="copy-icon">❌</span><span class="copy-text">Ошибка загрузки</span>';
+                copyBtn.disabled = true;
+            }
+
+            // 🔹 РЕФЕРАЛЬНАЯ ПРОГРАММА
+            const referralBtn = document.getElementById("referralBtn");
+            const referralModal = document.getElementById("referralModal");
+            const closeReferral = document.getElementById("closeReferral");
+            const referralLinkInput = document.getElementById("referralLink");
+            const copyReferralBtn = document.getElementById("copyReferralBtn");
+
+            // Генерируем реферальную ссылку
+            const referralLink = `https://t.me/protvpntest_bot/app?startapp=${telegramId}`;
+            referralLinkInput.value = referralLink;
+
+            // Обработчики модального окна
+            referralBtn.addEventListener("click", async () => {
+                // Загружаем актуальную статистику при открытии модалки
+                await loadReferralStats();
+                referralModal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            });
+
+            closeReferral.addEventListener("click", () => {
+                referralModal.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+
+            copyReferralBtn.addEventListener("click", () => {
+                referralLinkInput.select();
+                navigator.clipboard.writeText(referralLinkInput.value)
+                    .then(() => {
+                        copyReferralBtn.innerHTML = '<span class="copy-icon">✅</span>Скопировано!';
+                        copyReferralBtn.style.backgroundColor = "#1e1e1e";
+                        copyReferralBtn.style.color = "#d8e905";
+                        setTimeout(() => {
+                            copyReferralBtn.innerHTML = '<span class="copy-icon">📋</span>Скопировать ссылку';
+                            copyReferralBtn.style.backgroundColor = "#d8e905";
+                            copyReferralBtn.style.color = "#1e1e1e";
+                        }, 1500);
+                    })
+                    .catch(() => alert("Ошибка копирования"));
+            });
+
+            // 🔹 ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ
+            const agreementBtn = document.getElementById("agreementBtn");
+            const agreementModal = document.getElementById("agreementModal");
+            const closeAgreement = document.getElementById("closeAgreement");
+
+            agreementBtn.addEventListener("click", () => {
+                agreementModal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            });
+
+            closeAgreement.addEventListener("click", () => {
+                agreementModal.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+
+            // Закрытие модальных окон при клике вне контента
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+
+            // Загружаем начальную статистику
+            await loadReferralStats();
+        });
+    </script>
+</body>
+</html>

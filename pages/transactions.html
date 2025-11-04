@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои транзакции - ProtVPN</title>
+    <link rel="stylesheet" href="/styles/transactions.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Мои транзакции</h1>
+            <p>История ваших оплат подписок</p>
+        </div>
+
+        <!-- Список транзакций -->
+        <div class="transactions-list">
+            <!-- Транзакция 1 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">1 месяц / 1 устройство</h3>
+                    <p class="transaction-date">15 ноября 2024, 14:30</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">135 ₽</div>
+            </div>
+
+            <!-- Транзакция 2 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">12 месяцев / 5 устройств</h3>
+                    <p class="transaction-date">10 ноября 2024, 11:15</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">3 440 ₽</div>
+            </div>
+
+            <!-- Транзакция 3 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">1 месяц / 3 устройства</h3>
+                    <p class="transaction-date">5 ноября 2024, 09:45</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">335 ₽</div>
+            </div>
+
+            <!-- Транзакция 4 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">6 месяцев / 2 устройства</h3>
+                    <p class="transaction-date">28 октября 2024, 16:20</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">1 740 ₽</div>
+            </div>
+
+            <!-- Транзакция 5 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">1 месяц / 1 устройство</h3>
+                    <p class="transaction-date">20 октября 2024, 13:10</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">135 ₽</div>
+            </div>
+
+            <!-- Транзакция 6 -->
+            <div class="transaction-item">
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <h3 class="transaction-title">3 месяца / 3 устройства</h3>
+                    <p class="transaction-date">15 октября 2024, 18:05</p>
+                    <div class="transaction-status status-completed">Оплачено</div>
+                </div>
+                <div class="transaction-amount">945 ₽</div>
+            </div>
+        </div>
+
+        <!-- Состояние пустого списка (закомментировано) -->
+        <!--
+        <div class="empty-state">
+            <div class="empty-icon">💸</div>
+            <h3>Транзакций пока нет</h3>
+            <p>Здесь будет отображаться история ваших оплат подписок</p>
+        </div>
+        -->
+
+        <!-- Кнопка назад -->
+        <button class="back-button" onclick="goBack()">Назад в профиль</button>
+    </div>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        // Инициализация Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        
+        // Показываем кнопку назад в Telegram
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            window.history.back();
+        });
+    </script>
+</body>
+</html>
